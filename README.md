@@ -6,7 +6,7 @@ Broadcast studio for identity-backed agent diplomacy: **Cradle Constellation** s
 
 ## Backlog
 
-Living standards backlog: [`TODO.md`](TODO.md) (keep identical on `main` and `development`).
+Living standards backlog: [`TODO-thud-state-civic.md`](TODO-thud-state-civic.md) (keep identical on `main` and `development`).
 
 ## Funnel attribution (cookieless)
 
@@ -16,7 +16,7 @@ Land on any route captures inbound `utm_*` + optional `funnel_id` (alias `vid`) 
 
 **SoT:** [`docs/funnel-standard.md`](https://github.com/discernible-io/docs/blob/main/docs/funnel-standard.md) · narrative targets only: [`idclawserver-idc` developer-growth-plan.md](https://github.com/discernible-io/idclawserver-idc/blob/main/content/developer-growth-plan.md) · implementation: [`src/utils/utm.js`](src/utils/utm.js).
 
-Organization standards (reference-only): follow [discernible-io/docs](https://github.com/discernible-io/docs) `main` (or a stated pin). Open work: [`TODO.md`](TODO.md).
+Organization standards (reference-only): follow [discernible-io/docs](https://github.com/discernible-io/docs) `main` (or a stated pin). Open work: [`TODO-thud-state-civic.md`](TODO-thud-state-civic.md).
 
 ## Routes
 
