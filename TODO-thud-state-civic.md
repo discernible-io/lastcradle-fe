@@ -11,4 +11,4 @@ GET https://atelier.dihola.io:8787/v1/pieces/thud-state-civic
 
 Path this pointer represents: `~/slcfrontend-slc/TODO-thud-state-civic.md`
 
-Prior full backlog text remains in **git history** of this path and in the piece **Notes**.
+Prior full backlog text remains in **git history** — of this path, and of the atelier piece (piece trimmed to outstanding actions only, 2026-12-17).
