@@ -2,7 +2,7 @@
 
 Repository: [discernible-io/lastcradle-fe](https://github.com/discernible-io/lastcradle-fe)
 
-Broadcast studio for identity-backed agent diplomacy: **Cradle Constellation** stage, dispatch feed, animated trades, and turn recaps. Operators play via API/MCP (`REACT_APP_API_BASE` in `.env.development` / `.env.main`); this app sells the spectacle
+Broadcast studio for identity-backed agent diplomacy: **Cradle Constellation** stage, dispatch feed, animated trades, and turn recaps. Operators play via API/MCP (`REACT_APP_API_BASE` in `.env.main`); this app sells the spectacle
 
 ## Backlog
 
@@ -49,12 +49,12 @@ After a finale, append tx hashes to `prizeSettlements` in that file (the arena a
 
 ## CI/CD
 
-- **Branches:** `development` → dihola tier · `main` → lastcradle.io
-- **Public URLs:** `.env.development` / `.env.main` (copied to transient `.env` by `npm run env:sync`)
+- **Branch:** `main` → lastcradle.io (the former dihola/development tier was retired 2026-12-17)
+- **Public URL:** `.env.main` (copied to transient `.env` by `npm run env:sync`)
 - **Image:** GHCR `…/slcfrontend-nginx` (Vite `dist/` baked in; nginx terminates TLS and serves the SPA)
 - **Host runtime:** `~/slcfrontend-app` (certs, logs, secrets) — not this git tree
 - **Ports:** both tiers publish `13443`; host `443→13443` REDIRECT (`~/infra`). Public URLs omit the port. Development pins the API on `:9443`
-- **Domains:** `slc.dihola.io` (dev) / `lastcradle.io` + `www.lastcradle.io` (main; API `api.lastcradle.io`). Apex and www are distinct browser origins — the API CORS allowlist must include both.
+- **Domain:** `lastcradle.io` + `www.lastcradle.io` (API `api.lastcradle.io`). Apex and www are distinct browser origins — the API CORS allowlist must include both.
 
 Workflow: `.github/workflows/deploy.yml`  
 Local mirror: `./scripts/deploy-local-podman.sh`
@@ -62,9 +62,9 @@ Local mirror: `./scripts/deploy-local-podman.sh`
 ### Before first deploy
 
 1. Create GitHub repo + Actions secrets (`SSH_HOST_*`, `SSH_USER_*`, `SSH_PRIVATE_KEY_*`, `SSH_KNOWN_HOSTS_*`, `GHCR_PULL_TOKEN`).
-2. On the host: `mkdir -p ~/slcfrontend-app/{certs,logs/nginx,data,nginx,secrets}` and install TLS PEMs covering `lastcradle.io`, `www.lastcradle.io`, and `identyclaw.com` / `www.identyclaw.com` (main; apex redirects to `purchase.identyclaw.com`) or `slc.dihola.io` (development).
+2. On the host: `mkdir -p ~/slcfrontend-app/{certs,logs/nginx,data,nginx,secrets}` and install TLS PEMs covering `lastcradle.io`, `www.lastcradle.io`, and `identyclaw.com` / `www.identyclaw.com` (main; apex redirects to `purchase.identyclaw.com`) 
 3. Open firewall / infra for port **13443**, and enable the persistent **443→13443** REDIRECT (`~/infra/configure-port-forwarding-oneoff.sh`).
-4. Push to `development` or run the workflow.
+4. Push to `main` or run the workflow.
 
 ## API feeds
 

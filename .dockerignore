@@ -6,11 +6,10 @@ npm-debug.log
 .git
 .gitignore
 
-# Local-only env (CI uses committed .env.main / .env.development)
+# Local-only env (CI uses committed .env.main)
 .env
 .env.*
 !.env.main
-!.env.development
 !.env.example
 
 dist

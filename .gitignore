@@ -9,11 +9,10 @@ node_modules/
 /.vite/
 /server/og-runtime.json
 
-# Environment files (authoritative: .env.main / .env.development; transient .env from npm env:sync)
+# Environment files (authoritative: .env.main; transient .env from npm env:sync)
 .env
 src/.env
 .env.local
-.env.development.local
 .env.test
 .env.test.local
 .env.production.local

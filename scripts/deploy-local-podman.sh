@@ -2,9 +2,9 @@
 # Local mirror of .github/workflows/deploy.yml — build with podman and run the same pod layout.
 #
 # Usage (from repo root):
-#   ./scripts/deploy-local-podman.sh
+#   ./scripts/deploy-local-podman.sh            # main tier (lastcradle.io)
 #   ./scripts/deploy-local-podman.sh --build-only
-#   TARGET=main ./scripts/deploy-local-podman.sh
+#   ./scripts/deploy-local-podman.sh --deploy-only
 #
 set -euo pipefail
 [[ "${TRACE:-0}" == 1 ]] && set -x
@@ -12,7 +12,7 @@ set -euo pipefail
 REPO_ROOT="${REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 APP_DIR="${APP_DIR:-$HOME/slcfrontend-app}"
 APP_DIR="${APP_DIR/#\~/$HOME}"
-TARGET="${TARGET:-development}"
+TARGET="${TARGET:-main}"
 
 POD_NAME="${POD_NAME:-slcfrontend-pod}"
 NGINX_CONTAINER_NAME="${NGINX_CONTAINER_NAME:-slcfrontend-nginx}"
@@ -22,9 +22,7 @@ USE_LOCAL_RESOLVE="${USE_LOCAL_RESOLVE:-1}"
 
 REGISTRY="localhost"
 DOMAIN_MAIN="lastcradle.io"
-DOMAIN_DEVELOPMENT="slc.dihola.io"
 PORT_MAIN=13443
-PORT_DEVELOPMENT=13443
 
 RUN_BUILD=1
 RUN_DEPLOY=1
@@ -56,12 +54,6 @@ fi
 DEPLOY_SHA="${DEPLOY_SHA:-$DEFAULT_SHA}"
 
 case "$TARGET" in
-  development)
-    NGINX_BUILD_ENV="development"
-    APP_BUILD_ENV="development"
-    DOMAIN="${DOMAIN:-$DOMAIN_DEVELOPMENT}"
-    APP_PORT="${APP_PORT:-$PORT_DEVELOPMENT}"
-    ;;
   main)
     NGINX_BUILD_ENV="main"
     APP_BUILD_ENV="main"
@@ -69,7 +61,7 @@ case "$TARGET" in
     APP_PORT="${APP_PORT:-$PORT_MAIN}"
     ;;
   *)
-    echo "TARGET must be 'development' or 'main' (got: $TARGET)" >&2
+    echo "TARGET must be 'main' (got: $TARGET)" >&2
     exit 1
     ;;
 esac

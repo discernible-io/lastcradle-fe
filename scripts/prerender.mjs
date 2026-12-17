@@ -43,8 +43,7 @@ function parseEnv(text) {
 function loadBuildEnv() {
   const envPath = path.join(root, ".env");
   if (fs.existsSync(envPath)) return parseEnv(fs.readFileSync(envPath, "utf8"));
-  const tier = process.env.APP_BUILD_ENV === "development" ? "development" : "main";
-  const fallback = path.join(root, `.env.${tier}`);
+  const fallback = path.join(root, ".env.main");
   if (fs.existsSync(fallback)) return parseEnv(fs.readFileSync(fallback, "utf8"));
   return {};
 }

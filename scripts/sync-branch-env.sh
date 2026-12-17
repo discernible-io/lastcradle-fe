@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copy the branch-authoritative env into transient .env for Vite/local tooling.
-# Authoritative sources (committed): .env.main, .env.development
+# Authoritative source (committed): .env.main
 # Transient (gitignored): .env — never edit by hand; edit the authoritative file instead.
 set -eu
 
@@ -23,9 +23,8 @@ fi
 # Vite uses NODE_ENV=production|development; map build tier names only for file selection.
 case "$ENV" in
   main|production) ENV=main ;;
-  development|dev) ENV=development ;;
   *)
-    echo "sync-branch-env: tier must be 'main' or 'development', got '${ENV}'" >&2
+    echo "sync-branch-env: tier must be 'main', got '${ENV}'" >&2
     exit 1
     ;;
 esac

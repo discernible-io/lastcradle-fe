@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pre-build validation for public tier env files (.env.main / .env.development).
+ * Pre-build validation for the public tier env file (.env.main).
  * Usage: node scripts/validate-env-files.mjs
  */
 import { readFileSync } from "fs";
@@ -34,7 +34,6 @@ const DOCUMENTED_KEYS = [
 
 const TIER_DEPLOY_LABEL = {
   ".env.main": "@mainnet",
-  ".env.development": "@development",
 };
 
 const PLACEHOLDER_PATTERNS = [
@@ -195,27 +194,14 @@ function validateVars(fileLabel, vars) {
     }
   }
 
-  if (fileLabel === ".env.development") {
-    if (vars.REACT_APP_PUBLIC_ORIGIN && !hostEndsWith(vars.REACT_APP_PUBLIC_ORIGIN, "dihola.io")) {
-      errors.push(fail(fileLabel, "REACT_APP_PUBLIC_ORIGIN", "must be a dihola.io origin on development"));
-    }
-    const api = parse(vars.REACT_APP_API_BASE);
-    if (api && api.port !== "9443") {
-      errors.push(fail(fileLabel, "REACT_APP_API_BASE", "must use explicit port :9443 on development"));
-    }
-  }
-
   return errors;
 }
 
-const allErrors = [
-  ...validateVars(".env.main", parseEnvFile(join(root, ".env.main"))),
-  ...validateVars(".env.development", parseEnvFile(join(root, ".env.development"))),
-];
+const allErrors = [...validateVars(".env.main", parseEnvFile(join(root, ".env.main")))];
 
 if (allErrors.length === 0) {
   console.log(
-    `OK: ${DOCUMENTED_KEYS.length} documented variables present and valid in both .env.main and .env.development.`
+    `OK: ${DOCUMENTED_KEYS.length} documented variables present and valid in .env.main.`
   );
   process.exit(0);
 }

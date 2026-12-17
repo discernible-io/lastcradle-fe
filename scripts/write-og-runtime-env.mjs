@@ -33,7 +33,7 @@ const env = parseEnv(fs.readFileSync(envPath, "utf8"));
 const apiBase = String(env.REACT_APP_API_BASE || "").replace(/\/$/, "");
 const publicOrigin = String(env.REACT_APP_PUBLIC_ORIGIN || "").replace(/\/$/, "");
 const siteTitle = env.REACT_APP_TITLE || "Synthetics' Last Cradle";
-const tlsInsecure = /:(9443)\b/.test(apiBase) || /dihola\.io/.test(publicOrigin);
+const tlsInsecure = /:(9443)\b/.test(apiBase);
 
 const body = {
   apiBase,

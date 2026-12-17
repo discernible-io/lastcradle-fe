@@ -274,7 +274,7 @@ export function withUtmInText(text) {
 
 /**
  * Resolve an allowlisted FunnelLandRequest.domain, or null when the SPA host
- * is not in the OpenAPI enum (e.g. slc.dihola.io → omit; server default).
+ * is not in the OpenAPI enum (unknown hosts → omit; server default).
  * @param {string} [surfaceDomain]
  * @returns {string | null}
  */
