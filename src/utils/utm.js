@@ -11,6 +11,8 @@
  * query string and this module's memory only.
  */
 
+import { logger } from "./logger.js";
+
 export const LASTCRADLE_DOMAIN = "lastcradle.io";
 /** @deprecated Prefer LASTCRADLE_DOMAIN — kept for callers that used LAND_DOMAIN. */
 export const LAND_DOMAIN = LASTCRADLE_DOMAIN;
@@ -368,8 +370,7 @@ export function emitFunnelLandOnce(domain) {
     pickString(typeof window !== "undefined" ? window.location.hostname : null) ||
     LASTCRADLE_DOMAIN;
   const surface = resolveFunnelLandDomain(host) || LASTCRADLE_DOMAIN;
-  // eslint-disable-next-line no-console
-  console.info("funnel:funnel.land", {
+  logger.info("funnel:funnel.land", {
     event: "funnel.land",
     funnel: true,
     step: "land",
